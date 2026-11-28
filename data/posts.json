@@ -1,0 +1,4 @@
+[
+  { "title": "Primer post", "body": "Contenido de prueba", "userId": 1 },
+  { "title": "Título con acentos: ñ á é", "body": "Otro contenido", "userId": 5 }
+]
