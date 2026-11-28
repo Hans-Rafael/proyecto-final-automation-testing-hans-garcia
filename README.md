@@ -20,6 +20,7 @@ Python 3.12 · Pytest · Selenium WebDriver · Requests · pytest-html · Allure
 │   └── api/            # Pruebas de API
 ├── utils/              # Configuración, driver, cliente HTTP y lectura de datos
 ├── data/               # Datos de prueba (JSON y CSV)
+├── docs/img/           # Capturas usadas en este README
 ├── reports/            # Reporte HTML y capturas (generados)
 ├── logs/               # Log de ejecución (generado)
 ├── .github/workflows/  # Integración continua
@@ -43,8 +44,9 @@ pip install -r requirements.txt
 pytest                    # todas las pruebas
 pytest -m ui              # solo UI
 pytest -m api             # solo API
-HEADLESS=false pytest -m ui   # ver el navegador
+HEADLESS=false pytest -m ui   # ver el navegador (Linux/macOS)
 ```
+En Windows PowerShell: `$env:HEADLESS="false"; pytest -m ui`
 
 ## Casos cubiertos
 | Área | Escenarios |
@@ -54,6 +56,21 @@ HEADLESS=false pytest -m ui   # ver el navegador
 | Compra | Carrito, checkout completo y validación de campo obligatorio |
 | API posts | GET, filtro, POST parametrizado, DELETE y error 404 |
 | API reservas | Flujo crear → consultar → borrar → verificar, y borrado sin autorización (403) |
+
+## Capturas
+
+### Reporte HTML (pytest-html)
+![Reporte HTML con las pruebas, su estado y duración](docs/img/reporte-html.png)
+
+### Reporte Allure
+![Resumen del reporte Allure](docs/img/reporte-allure.png)
+
+### Integración continua en GitHub Actions
+![Ejecuciones del workflow en GitHub Actions](docs/img/github-actions.png)
+
+### Captura automática ante un fallo
+Ejemplo obtenido **forzando a propósito** el fallo de `test_successful_login` para mostrar la funcionalidad.
+![Pantalla capturada automáticamente al fallar una prueba](docs/img/captura-fallo.png)
 
 ## Interpretación de los reportes
 - **`reports/reporte.html`**: se abre en el navegador. Muestra cada test, su estado (*Passed*, *Failed*,
