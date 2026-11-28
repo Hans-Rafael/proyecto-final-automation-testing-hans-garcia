@@ -1,10 +1,14 @@
 """Creación del WebDriver. Selenium Manager descarga el driver automáticamente."""
+import os
+
 from selenium import webdriver
 
 from utils.config import HEADLESS
 
 
 def create_driver():
+    # Ignora un chromedriver desactualizado en el PATH y usa el compatible con el Chrome instalado.
+    os.environ.setdefault("SE_SKIP_DRIVER_IN_PATH", "true")
     options = webdriver.ChromeOptions()
     if HEADLESS:
         options.add_argument("--headless=new")
