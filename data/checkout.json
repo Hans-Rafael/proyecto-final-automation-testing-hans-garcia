@@ -1,0 +1,4 @@
+{
+  "products": ["Sauce Labs Backpack", "Sauce Labs Bike Light"],
+  "customer": { "first_name": "Ana", "last_name": "Pérez", "postal_code": "1000" }
+}
