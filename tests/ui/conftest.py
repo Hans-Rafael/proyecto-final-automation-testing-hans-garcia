@@ -3,6 +3,7 @@ import logging
 import re
 from datetime import datetime
 
+import allure
 import pytest
 import pytest_html
 
@@ -47,6 +48,7 @@ def pytest_runtest_makereport(item, call):
     path = SCREENSHOTS_DIR / f"{test_name}_{timestamp}.png"
     try:
         browser.save_screenshot(str(path))
+        allure.attach.file(str(path), name=path.name, attachment_type=allure.attachment_type.PNG)
         extras = getattr(report, "extras", [])
         extras.append(pytest_html.extras.png(browser.get_screenshot_as_base64(), name=path.name))
         report.extras = extras

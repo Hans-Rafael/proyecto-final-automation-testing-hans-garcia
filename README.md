@@ -1,5 +1,7 @@
 # Framework de Automatización de Pruebas
 
+[![Pruebas automatizadas](https://github.com/Hans-Rafael/proyecto-final-automation-testing-hans-garcia/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Hans-Rafael/proyecto-final-automation-testing-hans-garcia/actions/workflows/tests.yml)
+
 Trabajo Final Integrador de QA Automation. **Autor:** Hans Garcia
 
 ## Propósito
@@ -8,7 +10,7 @@ Automatizar pruebas de UI sobre [SauceDemo](https://www.saucedemo.com) y pruebas
 con reportes HTML, logs y capturas automáticas ante fallos.
 
 ## Tecnologías
-Python 3.12 · Pytest · Selenium WebDriver · Requests · pytest-html · Git y GitHub · GitHub Actions
+Python 3.12 · Pytest · Selenium WebDriver · Requests · pytest-html · Allure · Git y GitHub · GitHub Actions
 
 ## Estructura
 ```text
@@ -59,6 +61,17 @@ HEADLESS=false pytest -m ui   # ver el navegador
   *Failed* indica que falló la prueba; *Error*, que falló su preparación (fixture).
 - **`reports/screenshots/`**: capturas nombradas `<test>_<AAAAMMDD_HHMMSS>.png`.
 - **`logs/ejecucion.log`**: fecha, nivel, componente y mensaje de cada paso (clics, peticiones y respuestas).
+
+## Reporte Allure
+Cada ejecución de `pytest` deja los resultados en `reports/allure-results/`. Para generar y abrir el reporte
+(requiere Java y Node.js):
+
+```bash
+npx allure-commandline@2.46.2 serve reports/allure-results
+```
+Muestra el resumen de resultados, duración, logs y las capturas de las pruebas de UI fallidas.
+En GitHub Actions, el artefacto `reportes` incluye la carpeta `allure-report/`; tras descomprimirlo, abrirlo con
+`npx allure-commandline@2.46.2 open allure-report`.
 
 ## Integración continua
 GitHub Actions ejecuta las pruebas en cada *push* y *pull request*. Los reportes y logs se descargan desde
