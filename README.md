@@ -57,6 +57,9 @@ En Windows PowerShell: `$env:HEADLESS="false"; pytest -m ui`
 | API posts | GET, filtro, POST parametrizado, DELETE y error 404 |
 | API reservas | Flujo crear → consultar → borrar → verificar, y borrado sin autorización (403) |
 
+## Reportes en línea
+Última ejecución publicada en GitHub Pages: https://hans-rafael.github.io/proyecto-final-automation-testing-hans-garcia/
+
 ## Capturas
 
 ### Reporte HTML (pytest-html)
