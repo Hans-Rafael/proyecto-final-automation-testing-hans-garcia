@@ -5,9 +5,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -32,44 +29,3 @@ jobs:
           path: |
             reports/
             logs/
-      - name: Armar sitio de reportes
-        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: |
-          mkdir -p site
-          cp -r reports/allure-report site/allure
-          cp reports/reporte.html site/reporte.html
-          cat > site/index.html <<'HTML'
-          <!doctype html>
-          <html lang="es">
-          <head><meta charset="utf-8"><title>Reportes de pruebas automatizadas</title>
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <style>body{font-family:system-ui,sans-serif;max-width:640px;margin:4rem auto;padding:0 1rem}li{margin:.6rem 0}</style></head>
-          <body>
-          <h1>Reportes de pruebas automatizadas</h1>
-          <p>Ultima ejecucion en GitHub Actions (Pytest, Selenium y Requests).</p>
-          <ul>
-          <li><a href="allure/index.html">Reporte Allure</a></li>
-          <li><a href="reporte.html">Reporte HTML (pytest-html)</a></li>
-          <li><a href="https://github.com/Hans-Rafael/proyecto-final-automation-testing-hans-garcia">Codigo en GitHub</a></li>
-          </ul>
-          </body></html>
-          HTML
-      - name: Subir sitio para Pages
-        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
-
-  deploy:
-    needs: test
-    if: always() && needs.test.result != 'cancelled' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
